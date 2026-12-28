@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - New `young-gc` feature, off by default: cyclic garbage that dies young is collected by walking
   only the objects made recently, instead of the whole heap.
+- With automatic tiering, the JIT no longer copies all call feedback for every function that is
+  not ready to be recompiled. The copies grew with the number of functions times the number of call
+  sites, and stalled programs with hundreds of warm functions (#38).
 
 ### Fixed
 
@@ -204,8 +207,6 @@ cover quickjs-jit since 0.12.11; the merged upstream changes are listed under rq
 
 ### Fixed
 
-- Avoid copying global JIT feedback for automatic baseline refresh candidates
-  that cannot be queued.
 - Benchmark forced Tier 2 direct calls only after the required caller/callee
   publications settle; reject compilation during the timed batch and refresh
   stale local workload checksums.
