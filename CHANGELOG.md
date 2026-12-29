@@ -9,11 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Performance
 
-- New `young-gc` feature, off by default: cyclic garbage that dies young is collected by walking
-  only the objects made recently, instead of the whole heap.
 - With automatic tiering, the JIT no longer copies all call feedback for every function that is
   not ready to be recompiled. The copies grew with the number of functions times the number of call
   sites, and stalled programs with hundreds of warm functions (#38).
+
+## quickjs-jit 0.15.4 - 2026-12-29
+
+### Performance
+
+- New `young-gc` feature, off by default: cyclic garbage that dies young is collected by walking
+  only the objects made recently, instead of the whole heap (#70).
 
 ### Fixed
 
@@ -36,11 +41,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   these cycles failed with "Error resolving module" and a garbled name (#73).
 - A module loader that evaluates a module importing the one that is being loaded gets an error
   instead of a crash (#73).
-
-- `quickjs-jit-stdlib`: `Buffer.from`, `buffer.copy` and the zlib functions no longer read freed memory when a getter
-  they run detaches their input. They throw.
+- Running out of memory while an object's prototype changes, or while a built-in is made on first
+  use, no longer aborts the process when the runtime is freed (#77).
+- `quickjs-jit-stdlib`: `Buffer.from`, `buffer.copy` and the zlib functions no longer read freed
+  memory when a getter they run detaches their input. They throw (#75).
 - `quickjs-jit-stdlib`: `Buffer.read*` at offset `2 ** 64`, and importing or unwrapping a symmetric
-  JWK whose `alg` is short or not ASCII, throw instead of panicking.
+  JWK whose `alg` is short or not ASCII, throw instead of panicking (#75).
+- `Ctx::spawn`, `Async` functions and `Promised` values work on a `Runtime`, where they panicked. The
+  future runs in a pending job and must finish without waiting. So a host without an `AsyncRuntime`
+  can call `crypto.subtle`, `crypto.randomFill`, `Blob.text` and the callback forms of `zlib`
+  (#76).
 
 ### Changed
 
