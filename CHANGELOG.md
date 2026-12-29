@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not ready to be recompiled. The copies grew with the number of functions times the number of call
   sites, and stalled programs with hundreds of warm functions (#38).
 
+### Security
+
+- `quickjs-jit-stdlib`: `crypto` now uses `rsa` 0.10.0 instead of 0.10.0-rc.19, which is affected by RUSTSEC-2023-0071 / CVE-2023-49092 (Marvin attack) (#46).
+
 ## quickjs-jit 0.15.4 - 2026-12-29
 
 ### Performance
